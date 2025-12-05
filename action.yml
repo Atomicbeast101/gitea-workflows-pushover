@@ -1,0 +1,28 @@
+name: Pushover Notification
+description: Create an API call to Pushover service to send a notification.
+
+inputs:
+  user:
+    description: Your user/group token for Pushover.
+    required: true
+  token:
+    description: Your application's token for Pushover.
+    required: true
+  title:
+    description: Notification title you want to show for the message.
+    required: true
+  message:
+    description: Notification message you want to send.
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Make HTTP POST Call
+      run: |
+        curl --silent -X POST https://api.pushover.net/1/messages.json \
+          --header "Content-Type: application/x-www-form-urlencoded" \
+          --data-urlencode "user=${{ inputs.user }}" \
+          --data-urlencode "token=${{ inputs.token }}" \
+          --data-urlencode "title=${{ inputs.title }}" \
+          --data-urlencode "message=${{ inputs.message }}"
